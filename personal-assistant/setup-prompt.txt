@@ -1,0 +1,6 @@
+Create a scheduled task that runs [daily at 8 am / every Monday / once at TIME]:
+
+"Read the skill at .claude/skills/[name]/SKILL.md and follow it exactly.
+Write the result as a note in my vault's inbox folder, named '[Name] YYYY-MM-DD',
+with frontmatter (type, date). Keep it under one screen: one line per item,
+bullets for what needs me."

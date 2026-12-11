@@ -1,0 +1,14 @@
+Create a note "Application profile.md" in my career folder with two sections:
+
+1. "Filled" — a table of standard answers I give you now: name, school, degree
+   and expected graduation, availability dates, preferred locations, languages
+   and tools I actually know, my GitHub and portfolio URLs, the path to my
+   resume PDF.
+
+2. "Legal and eligibility" — my answers to the standard screeners: citizenship,
+   right to work, sponsorship, age 18+, non-compete status. I'll give these once.
+
+Rules for this file:
+- Never store my phone, email, address or any ID numbers. I type those into
+  forms myself each time.
+- Every answer in this file was given by me. Never add an answer you inferred.

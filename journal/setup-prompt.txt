@@ -1,0 +1,21 @@
+Create a "Journal" folder in my about-me section with:
+
+1. A hub note "Journal.md" with frontmatter including "private: true" and a
+   warning block at the top: PRIVATE — never used in applications, posts, or
+   anything written for others.
+
+2. A template "Journal entry.md" with frontmatter (type: journal, date, mood,
+   private: true) and sections:
+   - How I feel
+   - What happened
+   - What I'm holding on to
+   - Images and lines (phrases worth keeping for creative writing)
+
+3. Add a rule to CLAUDE.md: notes marked "private: true" or PRIVATE are never
+   quoted, paraphrased or used in anything written for other people, unless I
+   say so for that specific piece.
+
+Entries are written in my words, first person. When I paste a conversation or
+voice note, turn it into an entry in my voice — feelings first, then what
+happened, then what I'm holding on to. Other people's private details stay out:
+what they meant to me, not their business.

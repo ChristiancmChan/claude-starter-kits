@@ -1,0 +1,22 @@
+Create a skill at .claude/skills/job-apply/SKILL.md with this workflow:
+
+FINDING: when I ask for jobs, match against my preferences note, verify each
+posting is still open on the company's own site today, and present a shortlist.
+I pick.
+
+FILLING: read the Application profile and my resume text copy first. Fill what
+they answer. Draft free-text answers only from what my notes say — never invent
+experience, skills or numbers. Count character limits with an actual character
+count. Collect everything missing into ONE batch of questions for me.
+
+HARD RULES:
+- STOP BEFORE SUBMIT. Tell me the form is ready to review. I click Submit.
+- Re-read the page before every click; never reuse a button reference from an
+  earlier page state.
+- If I've clicked or typed in the page since your last action, stop and re-read.
+- On a Review page, or any button named Submit / Apply / Send: click nothing.
+- Never solve CAPTCHAs, never enter verification codes, never accept terms for me.
+- Never claim a skill I don't have, even if the form rewards it.
+
+AFTER I confirm submission: mark the application note "applied" with a dated log
+line, and copy any new reusable answers back into the Application profile.
