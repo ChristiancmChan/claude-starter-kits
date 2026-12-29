@@ -77,7 +77,20 @@ Then let the computer run it every 10 minutes: Task Scheduler on Windows, `cron`
 
 - **It connects notes; it does not understand them.** It files a note by folder, not by meaning. The rule in step 1 does the real work.
 - **It does not repair links.** When a note is moved outside Obsidian, links that hold its old path break. The check script below finds them.
-- **Images are not notes.** If the graph is a cloud of loose dots, first switch off Attachments in the graph's filters.
+
+**A graph you can read**
+
+A graph full of loose dots is usually full of images, not lost notes. In the vault behind this guide, about 9,500 loose dots were renders, animation frames and screenshots, against 306 loose notes. Do not link images just to tidy the picture. Sort the view instead, and leave the files where they are, because scripts and pages may use their paths.
+
+1. **Hide the working images.** Paste a filter like this into the search box under Filters in Graph view, with your own folder names:
+
+    ```
+    -path:/(^|\/)(renders|frames|screenshots|drafts)\/.*\.(png|svg|jpg|jpeg|webp|mp4)$/
+    ```
+
+    It hides only images and videos in those folders. Notes and PDFs there stay visible, and so do finished files elsewhere. To hide every attachment, switch off Attachments instead.
+2. **Give each project a colour.** Under Groups, add one group per top folder, such as `path:"Product/"`. Loose dots do not gather by colour, because only links pull dots together.
+3. **Close Obsidian before Claude edits these settings.** They are in `.obsidian/graph.json`, and an open Obsidian writes its own copy back over the change. Quit it fully, let Claude back up and edit the file, then open it again.
 
 ## The notes tree and its navigation files
 
@@ -313,4 +326,5 @@ Do these in order. Each step is useful by itself, so you can stop after any of t
 - [ ] Switch off the connectors and plugins each chat does not use.
 - [ ] Add a check script for the notes (size limits, dead links, missing status, stale "Now" block) and run it when a task finishes.
 - [ ] Add the link rule to the vault's `CLAUDE.md`, and run `link_new_notes.py` every 10 minutes.
+- [ ] In Graph view, hide the working images and give each project a colour.
 - [ ] After two weeks, check that the entry notes are still short and still true, and adjust the limits.
