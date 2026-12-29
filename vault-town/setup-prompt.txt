@@ -1,0 +1,119 @@
+You are going to build me my own "Vault Town": a small, cosy 3D island village in my browser that shows my notes folder as a town and my AI agents as villagers who walk to the building of the folder they are working in. It runs on my own computer. Later it will be able to join a shared world, where my island floats beside my friends' islands on a server one of us hosts. Build the local town now, and leave clean seams for the shared world, as described below.
+
+Two context files come with this prompt. Read both before you plan:
+
+- `event-protocol.md`: the exact local event format and server routes. Follow it exactly.
+- `shared-world-plan.md`: the plan for the shared world and its wire format. Do not build the hub server. Do build the seams it names.
+
+## 1. Ask me first
+
+Before you write anything, ask me these in one message and wait for my answers:
+
+1. Where is my notes folder (an Obsidian vault or any folder of Markdown files)? If I have none, use a small mock vault you create inside the project.
+2. Where should the project live? It must be outside the notes folder.
+3. Which AI tools do I use (Claude Code, Codex, other)? You will connect each one that has hooks.
+4. What should my island be called, and is there a look I want (the default is a calm Japanese village on a round island)?
+5. Is Bun 1.4 or newer installed? If not, ask before you install it.
+
+Ask before you install anything, download anything, or change any settings file outside the project.
+
+## 2. Rules that never bend
+
+- **TypeScript everywhere.** Server, page, scripts, shared types and tests. `strict` on. No plain JavaScript files and no `any` without a comment saying why.
+- **My notes are read-only.** Never write, move, rename or delete anything in the notes folder. All saved data goes in a data folder outside it. The server must refuse to start if the data folder is inside the notes folder.
+- **Private by default.** The server listens on `127.0.0.1` only and accepts page requests only from the town page's own origin. Nothing leaves my computer unless I switch sharing on (section 6).
+- **The hook never leaks and never breaks a chat.** The script that reports what an agent is doing must never print, never fail, and never send what was typed: no prompts, no commands, no search words, no file contents. It sends the place, the tool's kind, and a short fixed phrase. If the town is off, it does nothing and exits 0 within 3 seconds.
+- **Saved places never move.** Once a building or home has a plot, it keeps it across restarts and across new folders and agents. Save plots on the server.
+- **Tests first.** For each piece, write the failing test, then the code. Never weaken or delete a test to make it pass. Show me real command output, not a summary.
+- **Small steps.** Build one phase, run all the checks, show me, and wait for my go before the next phase.
+- **No secrets in the repository.** No keys, tokens, my email address or my real folder paths in committed files.
+
+## 3. Stack
+
+Use this unless I say otherwise:
+
+| Part | Choice |
+|---|---|
+| Runtime and package manager | Bun 1.4 or newer |
+| Language | TypeScript 6, `strict` |
+| Server | `Bun.serve` with HTTP and WebSocket, no framework |
+| Page | React 19 and Vite |
+| 3D | three.js |
+| Tests | `bun test` |
+| Lint | ESLint with `typescript-eslint` |
+| Saved data | JSON and JSON Lines files in the data folder |
+
+Layout:
+
+```
+shared/      types and pure logic used by server, page and scripts (protocol, world, share)
+backend/     server.ts, vault reader, event log; backend/tests/
+frontend/    React page, src/ and tests/; pure logic in its own files, apart from three.js
+scripts/     agent hook, simulator, one-command start
+mock-vault/  a small pretend notes folder for tests and first runs
+docs/        how to run it, how agents use it
+```
+
+Keep logic pure and apart from three.js so it can be tested without a browser: one file decides (who stands where, what is lit), another draws.
+
+Scripts in `package.json`: `start` (server), `web` (page), `town <path>` (both at once), `simulate` (pretend agents), `test`, `typecheck`, `lint`, `build`.
+
+## 4. What the town shows
+
+- **Island:** one round island. Each top-level folder of my notes is a building. A central square stands for notes in the root and for work outside the notes folder.
+- **Homes:** each chat or agent gets a small home on the rim of the island. A helper started by a chat gets its own home and villager.
+- **Villagers:** one for each chat and helper. It walks to the building of the folder it is working in, goes home when its turn ends, and leaves the town 2 minutes after its session ends or after an hour of silence.
+- **Needs me:** a villager that waits for my answer or hit an error stands at its door with a clear mark, and a badge at the top of the page says how many wait. Clicking the badge goes there.
+- **Signs of life:** windows light while someone works in a building. A label over each villager says what it is doing, using the fixed phrases only.
+- **Inspector:** clicking a building opens a drawer with its notes count and main notes. Clicking a villager shows its status and where it is.
+- **Replay:** a slider replays the last 24 hours from the event log.
+- **Day and night** by my real clock.
+- **Two views:** a simple flat map (the default, cheap to draw) and the 3D village.
+
+Performance: it runs on a laptop. Draw only when something changed or moves, cap the frame rate, use instanced meshes for repeated things, and respect the "reduce motion" setting.
+
+Art: build shapes from simple boxes and low-poly forms in code, or use public-domain (CC0) models such as Kenney's kits. Ask before downloading any, copy only the files used, and keep the licence file beside them. The 3D view must never fetch anything from outside my computer.
+
+## 5. Build in phases
+
+After each phase run `bun test`, `bun run typecheck`, `bun run lint` and `bun run build`, show me the output, and show me the page.
+
+**Phase 1: the server and the flat map.**
+- Read the notes folder (read-only) into the `Vault` shape in the protocol file. Watch it for changes.
+- `POST /events`, `GET /state`, `GET /history`, `GET /note`, `WS /ws` exactly as the protocol file says, with the validation it lists.
+- An append-only event log in the data folder. Saved plots.
+- A flat map page that shows buildings, homes and villagers moving, the "needs me" badge and the inspector.
+- A simulator script with three pretend agents.
+- Done when: the simulator's agents move on the map, a restart keeps every plot, a bad event is refused with a clear sentence, and the server refuses a data folder inside the notes folder.
+
+**Phase 2: my real agents.**
+- The hook script for each AI tool I named. It maps each hook moment to one event, as the protocol file's table says.
+- Show me the exact lines to add to my tool's settings file and ask before changing it. Use full paths.
+- Done when: a real chat appears as a villager, walks to the folder it edits, shows the mark when it asks me something, and goes home when it finishes. A test proves a secret typed into a tool call never appears in the event.
+
+**Phase 3: the 3D village.**
+- The island, water, buildings, homes, villagers walking along paths, labels, day and night, click to inspect, camera drag and zoom.
+- Done when: it holds a steady frame rate on my laptop, an idle town draws almost nothing, and every plot is where the flat map has it.
+
+**Phase 4: the sharing seams (no hub yet).**
+- Implement `shared/share.ts`: the pure function that turns my private state into the public island feed in `shared-world-plan.md`. Test that nothing private can pass through it.
+- A "Share my island" switch in Settings, off by default, with a plain list of exactly what would be sent. With no hub address set, it does nothing.
+- A tiny local stub hub (a test helper only) that accepts the feed, so the share client can be tested end to end.
+- Done when: with sharing off, a test proves no request leaves `127.0.0.1`; with sharing on against the stub, the stub receives only the fields the plan allows.
+
+**Later, only when I ask:** joining a real hub, visiting friends' islands, and anything in the plan's hub section.
+
+## 6. The shared world, in short
+
+Read `shared-world-plan.md` for the detail. The shape is:
+
+- My town stays on my computer and stays private. A small **share client** inside my server sends a reduced **public island feed** to a **hub** server that one person hosts.
+- The hub is invite-only. Its owner chooses who may join. Each member has one island. Members see the world: every member's island on one sea.
+- The feed carries only what the plan lists: my island's name, how many buildings and homes, where villagers are by building number, and their status. Folder names are off by default. Note titles, paths and typed text are never sent.
+- The feed format has a version number. Do not change it. If something is missing, tell me, and I will raise it with the hub's owner.
+
+Build nothing that assumes the hub is trusted with private data, and nothing that makes the local town depend on the hub being up.
+
+## 7. How to report to me
+
+After each phase, tell me in plain, short sentences: what now works, the real output of the four checks, what you did not test, and anything you were unsure about. If the same error survives three tries, stop and show me the error and the three tries.

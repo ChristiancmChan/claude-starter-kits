@@ -13,6 +13,7 @@ Copy-paste prompts and skill files to set up Claude Code as a safe personal assi
 | [journal](journal/) | A private journal with a marker that keeps it out of public writing |
 | [chat-system](chat-system/) | Main chats, sub chats and handoff notes, so no chat grows long and nothing is lost between chats |
 | [professional-setup](professional-setup/) | A guide, not a prompt: how the vault, the notes tree, rule files, the main chat system and the checks fit together |
+| [vault-town](vault-town/) | A 3D island village of your notes folder, with your AI agents as villagers. Any AI coding assistant; builds in TypeScript |
 
 ## How to use a kit
 
